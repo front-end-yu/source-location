@@ -32,6 +32,8 @@ searchSource(filePath, line, column)
   log(chalk.blue('name') + ': ' + chalk.green(name));
 })
 .catch((err) => {
-  log(chalk.red(err))
-  program.help()
+  log(chalk.red(err.message))
+  if (err.message !== '抱歉，未定位到源码行列号，请确认输入信息后重试') {
+    program.help()
+  }
 })
